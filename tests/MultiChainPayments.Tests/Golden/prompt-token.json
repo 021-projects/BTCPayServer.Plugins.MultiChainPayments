@@ -1,0 +1,9 @@
+{
+  "factory": "0x2222222222222222222222222222222222222222",
+  "networkId": 1,
+  "index": 7,
+  "contract": "0x3333333333333333333333333333333333333333",
+  "currency": "USDC",
+  "divisibility": 8,
+  "realDivisibility": 6
+}

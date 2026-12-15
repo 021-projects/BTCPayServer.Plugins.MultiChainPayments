@@ -1,0 +1,23 @@
+<script>
+    const svgInput = document.getElementById("SvgIcon");
+    const preview = document.getElementById("SvgPreview");
+    const updatePreview = () => {
+        try {
+            const text = svgInput.value.trim();
+            const document = new DOMParser().parseFromString(text, "image/svg+xml");
+            const validSvg = text && !document.querySelector("parsererror") &&
+                document.documentElement.localName === "svg" &&
+                document.documentElement.namespaceURI === "http://www.w3.org/2000/svg";
+            if (!validSvg) {
+                preview.hidden = true;
+                return;
+            }
+            preview.src = `data:image/svg+xml;base64,${btoa(unescape(encodeURIComponent(text)))}`;
+            preview.hidden = false;
+        } catch {
+            preview.hidden = true;
+        }
+    };
+    svgInput?.addEventListener("input", updatePreview);
+    if (svgInput?.value) updatePreview();
+</script>

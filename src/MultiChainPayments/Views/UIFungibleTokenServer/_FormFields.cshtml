@@ -1,0 +1,65 @@
+@model BTCPayServer.Plugins.MultiChainPayments.Controllers.FungibleTokenCatalogViewModel
+
+<div class="form-group">
+    <label asp-for="Name" class="form-label">Name</label>
+    <input asp-for="Name" class="form-control" />
+    <span asp-validation-for="Name" class="text-danger"></span>
+</div>
+<div class="form-group">
+    <label asp-for="Code" class="form-label">Code</label>
+    <input asp-for="Code" class="form-control" autocapitalize="characters" readonly="@Model.CodeLocked" />
+    @if (Model.CodeLocked)
+    {
+        <div class="form-text">The code cannot be changed while watches or payments reference this token.</div>
+    }
+    <span asp-validation-for="Code" class="text-danger"></span>
+</div>
+<div class="form-group">
+    <label asp-for="Symbol" class="form-label">Symbol</label>
+    <input asp-for="Symbol" class="form-control" />
+    <span asp-validation-for="Symbol" class="text-danger"></span>
+</div>
+<div class="form-group">
+    <label asp-for="SvgIcon" class="form-label">SVG icon</label>
+    <textarea asp-for="SvgIcon" class="form-control" rows="6" spellcheck="false"></textarea>
+    <span asp-validation-for="SvgIcon" class="text-danger"></span>
+    <div class="form-text">Leave blank to use the built-in default icon.</div>
+    <img id="SvgPreview" alt="SVG preview" class="mt-2" width="48" height="48" hidden />
+</div>
+@for (var index = 0; index < Model.Addresses.Count; index++)
+{
+    <div class="form-group">
+        <input asp-for="Addresses[index].ChainKey" type="hidden" />
+        <label asp-for="Addresses[index].SmartContractAddress" class="form-label">
+            @Model.Addresses[index].ChainDisplayName smart contract address
+        </label>
+        <input asp-for="Addresses[index].SmartContractAddress" class="form-control" spellcheck="false"
+               readonly="@Model.Addresses[index].IsLocked" />
+        @if (Model.Addresses[index].IsLocked)
+        {
+            <div class="form-text">The contract address cannot be changed while invoices reference this token.</div>
+        }
+        <span asp-validation-for="Addresses[index].SmartContractAddress" class="text-danger"></span>
+    </div>
+}
+<div class="form-group">
+    <label asp-for="Divisibility" class="form-label">Invoice divisibility</label>
+    <input asp-for="Divisibility" type="number" min="0" max="18" class="form-control"
+           readonly="@Model.DivisibilityLocked" />
+    <span asp-validation-for="Divisibility" class="text-danger"></span>
+    @if (Model.DivisibilityLocked)
+    {
+        <div class="form-text">Divisibility cannot be changed because invoices already use this payment method.</div>
+    }
+</div>
+<div class="form-group">
+    <label asp-for="DefaultRateRule" class="form-label">Default rate rules</label>
+    <textarea asp-for="DefaultRateRule" class="form-control" rows="4" spellcheck="false"></textarea>
+    <span asp-validation-for="DefaultRateRule" class="text-danger"></span>
+    <div class="form-text">Optional. Enter one BTCPay rate rule per line.</div>
+</div>
+<div class="form-check">
+    <input asp-for="PollEveryBlock" class="form-check-input" />
+    <label asp-for="PollEveryBlock" class="form-check-label">Poll every block</label>
+    <div class="form-text">Use for tokens that can change balances without emitting standard Transfer logs.</div>
+</div>

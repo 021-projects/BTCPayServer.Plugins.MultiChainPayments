@@ -1,0 +1,172 @@
+@using System.Text
+@using BTCPayServer.Abstractions.Extensions
+@using BTCPayServer.Plugins.MultiChainPayments.Services
+@using BTCPayServer.Plugins.Maintenance
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer StringLocalizer
+@model BTCPayServer.Plugins.MultiChainPayments.Controllers.FungibleTokenCatalogViewModel
+@{
+    ViewData.SetLayoutModel(new("FungibleTokens", StringLocalizer["Fungible Tokens"]));
+}
+
+<div class="sticky-header">
+    <h2>
+        <span>@ViewData["Title"]</span>
+        <a href="#descriptor" data-bs-toggle="collapse">
+            <vc:icon symbol="info" />
+        </a>
+    </h2>
+    <div class="d-flex flex-wrap gap-2 align-items-start">
+        <form method="post" asp-action="Import" enctype="multipart/form-data" id="importTokens">
+            <input type="file" name="file" accept=".json,application/json" id="tokenImportFile" hidden />
+            <button type="button" class="btn btn-secondary mb-3" id="importTokenButton">Import</button>
+        </form>
+        <a id="page-primary" asp-action="Create" class="btn btn-primary mb-3">Create Token</a>
+    </div>
+</div>
+
+<div id="descriptor" class="collapse">
+    <div class="d-flex px-4 py-4 mb-4 bg-tile rounded">
+        <div class="flex-fill">
+            <p text-translate="true" class="mb-2">Catalog changes require a BTCPay Server restart before payment methods and currencies are registered.</p>
+        </div>
+        <button type="button" class="btn-close ms-auto" data-bs-toggle="collapse" data-bs-target="#descriptor" aria-expanded="false" aria-label="@StringLocalizer["Close"]">
+            <vc:icon symbol="close" />
+        </button>
+    </div>
+</div>
+
+<partial name="_StatusMessage" />
+<div asp-validation-summary="All"></div>
+
+@if (Model.RequiresRestart)
+{
+    <div class="alert alert-info mb-4 d-flex align-items-center justify-content-between">
+        <span text-translate="true">You need to restart BTCPay Server in order to update your fungible token payment methods.</span>
+        <form method="post" asp-area="@MaintenancePlugin.Area" asp-controller="UIMaintenance" asp-action="Maintenance" class="mt-2">
+            <button type="submit" name="command" value="soft-restart" class="btn btn-info" text-translate="true">Restart now</button>
+        </form>
+    </div>
+}
+
+@foreach (var warning in Model.Warnings)
+{
+    <div class="alert alert-warning" role="alert">@warning</div>
+}
+
+@* MCPL-AD-COMPONENT-BEGIN *@
+<partial name="_SponsoredTokens" model="Model.SponsoredTokens" />
+@* MCPL-AD-COMPONENT-END *@
+
+@if (Model.Tokens.Count > 0)
+{
+    <form id="mass-action-form" method="post" asp-action="Export"></form>
+    <div class="table-responsive-md">
+        <table class="table table-hover mass-action">
+            <thead class="mass-action-head">
+                <tr>
+                    <th class="mass-action-select-col only-for-js">
+                        <input type="checkbox" class="form-check-input mass-action-select-all" form="mass-action-form" />
+                    </th>
+                    <th>Token</th>
+                    <th>Code</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <thead class="mass-action-actions">
+                <tr>
+                    <th class="mass-action-select-col only-for-js">
+                        <input type="checkbox" class="form-check-input mass-action-select-all" form="mass-action-form" />
+                    </th>
+                    <th colspan="3">
+                        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+                            <div>
+                                <strong class="mass-action-selected-count">0</strong>
+                                <span text-translate="true">selected</span>
+                            </div>
+                            <div class="d-inline-flex align-items-center gap-3">
+                                <button type="submit" class="btn btn-link" form="mass-action-form">
+                                    <span text-translate="true">Export</span>
+                                </button>
+                                <button type="submit" id="deleteSelectedTokens" class="btn btn-link text-danger"
+                                        form="mass-action-form" formaction="@Url.Action("DeleteSelected")">
+                                    <span text-translate="true">Delete</span>
+                                </button>
+                            </div>
+                        </div>
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var token in Model.Tokens)
+            {
+                <tr class="mass-action-row">
+                    <td class="only-for-js align-middle">
+                        <input name="selectedTokens" type="checkbox" class="form-check-input mass-action-select" value="@token.Id" form="mass-action-form" />
+                    </td>
+                    <td class="text-nowrap">
+                        <a asp-action="Edit" asp-route-id="@token.Id">
+                            <img alt="" width="24" height="24" class="me-2"
+                                src="data:image/svg+xml;base64,@Convert.ToBase64String(Encoding.UTF8.GetBytes(token.SvgIcon))" />
+                            @token.Name
+                        </a>
+                    </td>
+                    <td>@token.Code (@token.Symbol)</td>
+                    <td>
+                        <form method="post" asp-action="Delete" asp-route-id="@token.Id">
+                            <button type="submit" class="btn btn-link text-danger p-0">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+}
+else
+{
+    <p class="text-muted">No fungible tokens have been added.</p>
+}
+
+<script>
+    const importTokens = document.getElementById("importTokens");
+    const tokenImportFile = document.getElementById("tokenImportFile");
+    document.getElementById("importTokenButton")?.addEventListener("click", () => tokenImportFile.click());
+    document.getElementById("deleteSelectedTokens")?.addEventListener("click", (event) => {
+        const selectedCount = document.querySelectorAll(".mass-action-select:checked").length;
+        if (selectedCount === 0) {
+            event.preventDefault();
+            window.alert("Select at least one token to delete.");
+            return;
+        }
+
+        const noun = selectedCount === 1 ? "token" : "tokens";
+        if (!window.confirm(`Delete ${selectedCount} ${noun}? This action cannot be undone.`))
+            event.preventDefault();
+    });
+    tokenImportFile?.addEventListener("change", async () => {
+        const file = tokenImportFile.files[0];
+        if (!file) return;
+
+        let tokens;
+        try {
+            tokens = JSON.parse(await file.text());
+        } catch {
+            window.alert("The selected file is not valid JSON.");
+            tokenImportFile.value = "";
+            return;
+        }
+        if (!Array.isArray(tokens)) {
+            window.alert("The selected JSON file must contain an array of tokens.");
+            tokenImportFile.value = "";
+            return;
+        }
+
+        const count = tokens.length;
+        const noun = count === 1 ? "token" : "tokens";
+        if (window.confirm(`Import ${count} ${noun} from this file?`))
+            importTokens.requestSubmit();
+        else
+            tokenImportFile.value = "";
+    });
+</script>

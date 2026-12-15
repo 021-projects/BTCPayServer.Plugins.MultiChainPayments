@@ -1,0 +1,17 @@
+{
+  "address": "0x4444444444444444444444444444444444444444",
+  "networkId": 1,
+  "asset": "0x3333333333333333333333333333333333333333",
+  "paymentMethodId": "USDC-ETH",
+  "currency": "USDC",
+  "divisibility": 8,
+  "realDivisibility": 6,
+  "ordinal": 2,
+  "amount": "1000000",
+  "previousBalance": "0",
+  "balanceAfter": "1000000",
+  "seenBlock": 101,
+  "seenBlockHash": "0xblock",
+  "txHash": "0xtx",
+  "txLookupDone": true
+}

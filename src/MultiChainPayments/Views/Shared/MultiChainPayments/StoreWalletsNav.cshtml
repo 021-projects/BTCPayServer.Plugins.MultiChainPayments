@@ -1,0 +1,57 @@
+@using BTCPayServer
+@using BTCPayServer.Abstractions.Contracts
+@using BTCPayServer.Data
+@using BTCPayServer.Client
+@using BTCPayServer.Abstractions.Extensions
+@using BTCPayServer.Abstractions.Models
+@using BTCPayServer.Plugins.MultiChainPayments
+@using BTCPayServer.Plugins.MultiChainPayments.Chains
+@using BTCPayServer.Plugins.MultiChainPayments.Services
+@using BTCPayServer.Views.Server
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<ApplicationUser> SignInManager
+@inject IScopeProvider ScopeProvider
+@inject ChainRegistry Chains
+@inject IChainStoreSettings Settings
+@{
+    var storeId = ScopeProvider.GetCurrentStoreId();
+    var store = Context.GetStoreData();
+    var activeController = ViewContext.RouteData.Values["controller"]?.ToString();
+    var activeChainKey = ViewContext.RouteData.Values["chainKey"]?.ToString();
+}
+@if (SignInManager.IsSignedIn(User) && !string.IsNullOrEmpty(storeId))
+{
+    foreach (var chain in Chains.Chains.OrderBy(chain => chain.DisplayName, StringComparer.Ordinal))
+    {
+        var config = store is null ? null : Settings.GetConfig(store, chain);
+        var enabled = store is not null && config is not null && Settings.IsEnabled(store, chain);
+        var status = enabled ? "enabled" : "pending";
+        <li class="nav-item" permission="@Policies.CanModifyStoreSettings">
+            <a layout-menu-item="@($"{nameof(MultiChainPaymentsPlugin)}-{chain.Key.Value}")"
+               asp-controller="UIChainStore" asp-action="Index" asp-route-storeId="@storeId" asp-route-chainKey="@chain.Key.Value">
+                <span class="me-2 btcpay-status btcpay-status--@status"></span>
+                <span>@chain.DisplayName</span>
+            </a>
+        </li>
+        @if (ViewData.IsCategory(new WellKnownCategories($"BTCPayServer.Plugins.MultiChainPayments.Views.{chain.Key.Value}ChainSettings")))
+        {
+            @if (!string.IsNullOrEmpty(config?.RpcUrl) && !string.IsNullOrEmpty(config?.Wallet))
+            {
+                <li class="nav-item nav-item-sub" permission="@Policies.CanModifyStoreSettings">
+                    <a layout-menu-item="@($"{nameof(MultiChainPaymentsPlugin)}-Sweep-{chain.Key.Value}")"
+                    asp-controller="UISweepStore" asp-action="Index"
+                    asp-route-storeId="@storeId" asp-route-chainKey="@chain.Key.Value">
+                        Sweep
+                    </a>
+                </li>
+            }
+            <li class="nav-item nav-item-sub" permission="@Policies.CanModifyStoreSettings">
+                <a layout-menu-item="@($"{nameof(MultiChainPaymentsPlugin)}-Tokens-{chain.Key.Value}")"
+                   asp-controller="UIFungibleTokenStore" asp-action="ListTokens"
+                   asp-route-storeId="@storeId" asp-route-chainKey="@chain.Key.Value">
+                    Fungible Tokens
+                </a>
+            </li>
+        }
+    }
+}

@@ -1,0 +1,14 @@
+{
+    "scripts": {
+        "compose-test": "cd submodules/btcpayserver/BTCPayServer.Tests && docker compose up -d dev",
+        "compose-test-down": "cd submodules/btcpayserver/BTCPayServer.Tests && docker compose down",
+        "compose-clean": "cd submodules/btcpayserver/BTCPayServer.Tests && docker compose down -v",
+        "dev": "dotnet watch run --project submodules/btcpayserver/BTCPayServer",
+        "wip": "git add . && git ci -m 'wip'",
+        "tests": "dotnet test --project tests/MultiChainPayments.Tests/MultiChainPayments.Tests.csproj",
+        "pack": "dotnet run --project submodules/btcpayserver/BTCPayServer.PluginPacker/BTCPayServer.PluginPacker.csproj -- ./src/MultiChainPayments/bin/Release/net10.0 MultiChainPayments ./dist"
+    },
+    "dependencies": {
+        "ethers": "^6.17.0"
+    }
+}

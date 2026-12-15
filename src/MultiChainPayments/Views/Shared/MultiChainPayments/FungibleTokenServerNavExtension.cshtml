@@ -1,0 +1,16 @@
+@using BTCPayServer.Data
+@using BTCPayServer.Client
+@using BTCPayServer.Plugins.MultiChainPayments
+@using BTCPayServer.Views.Server
+@using Microsoft.AspNetCore.Identity
+@using BTCPayServer.Abstractions.Extensions
+@inject SignInManager<ApplicationUser> SignInManager
+@if (SignInManager.IsSignedIn(User))
+{
+    <li permission="@Policies.CanModifyServerSettings">
+        <a asp-controller="UIFungibleTokenServer" asp-action="ListTokens"
+           class="dropdown-item @(ViewData["ActivePage"]?.ToString() == "FungibleTokens" ? " active" : "")">
+            Fungible Tokens
+        </a>
+    </li>
+}

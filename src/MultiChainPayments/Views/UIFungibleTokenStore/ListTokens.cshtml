@@ -1,0 +1,108 @@
+@using System.Text
+@using BTCPayServer.Abstractions.Extensions
+@using BTCPayServer.Abstractions.Models
+@using BTCPayServer.Plugins.MultiChainPayments
+@using BTCPayServer.Plugins.MultiChainPayments.Services
+@using Microsoft.AspNetCore.Routing
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer StringLocalizer
+@model BTCPayServer.Plugins.MultiChainPayments.Controllers.FungibleTokenStoreViewModel
+@{
+    var chainKey = Model.Chain.Key.Value;
+    ViewData.SetLayoutModel(new LayoutModel($"{nameof(MultiChainPaymentsPlugin)}-Tokens-{chainKey}", StringLocalizer["Fungible tokens"])
+        .SetCategory(new WellKnownCategories($"BTCPayServer.Plugins.MultiChainPayments.Views.{chainKey}ChainSettings")));
+}
+
+<h2 class="mb-3">Fungible Tokens</h2>
+<partial name="_StatusMessage" />
+
+@* MCPL-AD-COMPONENT-BEGIN *@
+<partial name="_SponsoredTokens" model="Model.SponsoredTokens" />
+@* MCPL-AD-COMPONENT-END *@
+
+<div class="row">
+    <div class="col-md-8">
+        @if (Model.Tokens.Count == 0)
+        {
+            <p class="text-muted">No fungible tokens are in the server catalog.</p>
+        }
+        else
+        {
+            <form id="mass-action-form" method="post" asp-action="Toggle"
+                  asp-route-storeId="@Context.GetRouteValue("storeId")"
+                  asp-route-chainKey="@Context.GetRouteValue("chainKey")"></form>
+            <table class="table table-hover mass-action">
+                <thead class="mass-action-head">
+                <tr>
+                    <th class="mass-action-select-col only-for-js">
+                        <input type="checkbox" class="form-check-input mass-action-select-all" form="mass-action-form" />
+                    </th>
+                    <th>Token</th>
+                    <th>Contract address</th>
+                    <th class="text-center">Enabled</th>
+                </tr>
+                </thead>
+                <thead class="mass-action-actions">
+                <tr>
+                    <th class="mass-action-select-col only-for-js">
+                        <input type="checkbox" class="form-check-input mass-action-select-all" form="mass-action-form" />
+                    </th>
+                    <th colspan="3">
+                        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+                            <div>
+                                <strong class="mass-action-selected-count">0</strong>
+                                <span text-translate="true">selected</span>
+                            </div>
+                            <div class="d-inline-flex align-items-center gap-3">
+                                <button type="submit" name="enabled" value="false" class="btn btn-link" form="mass-action-form" text-translate="true">Disable</button>
+                                <button type="submit" name="enabled" value="true" class="btn btn-link" form="mass-action-form" text-translate="true">Enable</button>
+                            </div>
+                        </div>
+                    </th>
+                </tr>
+                </thead>
+                <tbody>
+                @foreach (var item in Model.Tokens)
+                {
+                    <tr class="mass-action-row">
+                        <td class="only-for-js align-middle">
+                            <input name="selectedTokens" type="checkbox" class="form-check-input mass-action-select"
+                                   value="@item.Configuration.Code" form="mass-action-form" disabled="@(!item.Registered)" />
+                        </td>
+                        <td class="text-nowrap">
+                            <img alt="" width="24" height="24" class="me-2"
+                                 src="data:image/svg+xml;base64,@Convert.ToBase64String(Encoding.UTF8.GetBytes(item.Configuration.SvgIcon))" />
+                            @item.Configuration.Name
+                            @if (!item.Registered)
+                            {
+                                <span class="text-warning ms-2">Restart required</span>
+                            }
+                        </td>
+                        <td><code>@item.Configuration.SmartContractAddress</code></td>
+                        <td class="text-center">
+                            @if (item.Registered)
+                            {
+                                <form method="post" asp-action="SetEnabled"
+                                      asp-route-storeId="@Context.GetRouteValue("storeId")"
+                                      asp-route-chainKey="@Context.GetRouteValue("chainKey")"
+                                      asp-route-code="@item.Configuration.Code"
+                                      class="d-inline">
+                                    <input type="checkbox" class="btcpay-toggle" name="enabled" value="true"
+                                           checked="@item.Enabled" aria-label="Enable @item.Configuration.Name"
+                                           onchange="this.form.submit()" />
+                                    <input type="hidden" name="enabled" value="false" />
+                                </form>
+                            }
+                            else
+                            {
+                                <span class="text-muted">Unavailable</span>
+                            }
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        }
+        <p class="form-text">Token definitions are managed in server settings. New or changed definitions require a BTCPay Server restart.</p>
+    </div>
+</div>

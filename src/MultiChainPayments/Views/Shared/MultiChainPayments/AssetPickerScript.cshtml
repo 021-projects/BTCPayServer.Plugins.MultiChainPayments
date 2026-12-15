@@ -1,0 +1,154 @@
+@using BTCPayServer.Models.InvoicingModels
+@using BTCPayServer.Abstractions.Extensions
+@using BTCPayServer.Payments
+@using BTCPayServer.Plugins.MultiChainPayments
+@using BTCPayServer.Plugins.MultiChainPayments.Chains
+@using BTCPayServer.Plugins.MultiChainPayments.Payments
+@using BTCPayServer.Plugins.MultiChainPayments.Services
+@using System.Text
+@using System.IO;
+@model CheckoutModel
+@inject ChainRegistry ChainRegistry
+@inject FungibleTokenCatalog TokenCatalog
+@inject Dictionary<PaymentMethodId, ICheckoutModelExtension> CheckoutExtensions
+@* MCPL-AD-COMPONENT-BEGIN *@
+@inject ISponsorInfoService SponsorInfoService
+@* MCPL-AD-COMPONENT-END *@
+
+@{
+    var availablePaymentMethods = Model.AvailablePaymentMethods
+        .Where(method => method.Displayed)
+        .ToArray();
+    var availablePaymentMethodIds = availablePaymentMethods
+        .Select(method => method.PaymentMethodId.ToString())
+        .ToHashSet(StringComparer.OrdinalIgnoreCase);
+    var tokens = TokenCatalog.GetTokens();
+    var pluginChains = ChainRegistry.Chains
+        .Select(chain => new
+        {
+            id = chain.Key.Value,
+            name = chain.DisplayName,
+            code = chain.Native.Code,
+            iconUri = chain.LogoDataUri,
+            coins = new[]
+                {
+                    new
+                    {
+                        id = chain.PaymentMethodIdFor(chain.Native.Code),
+                        name = chain.Native.Name,
+                        code = chain.Native.Code,
+                        iconUri = chain.Native.LogoDataUri
+                    }
+                }
+                .Concat(tokens
+                    .Where(token => token.ChainKey == chain.Key.Value)
+                    .Select(token => new
+                    {
+                        id = chain.PaymentMethodIdFor(token.Code),
+                        name = token.Name,
+                        code = token.Code,
+                        iconUri = $"data:image/svg+xml;base64,{Convert.ToBase64String(Encoding.UTF8.GetBytes(token.SvgIcon))}"
+                    }))
+                .Where(coin => availablePaymentMethodIds.Contains(coin.id))
+                .ToArray()
+        })
+        .Where(chain => chain.coins.Length > 0)
+        .ToArray();
+    var pluginPaymentMethodIds = pluginChains
+        .SelectMany(chain => chain.coins.Select(coin => coin.id))
+        .ToHashSet(StringComparer.OrdinalIgnoreCase);
+    var nativeChains = availablePaymentMethods
+        .Where(method => method.PaymentMethodId.ToString()
+            .EndsWith("-CHAIN", StringComparison.OrdinalIgnoreCase))
+        .Where(method => !pluginPaymentMethodIds.Contains(method.PaymentMethodId.ToString()))
+        .Select(method =>
+        {
+            var paymentMethodId = method.PaymentMethodId.ToString();
+            var code = paymentMethodId[..^"-CHAIN".Length];
+            var iconUri = CheckoutExtensions.TryGetValue(method.PaymentMethodId, out var extension) &&
+                          !string.IsNullOrEmpty(extension.Image)
+                ? Context.Request.GetRelativePathOrAbsolute(extension.Image)
+                : null;
+            var name = string.IsNullOrWhiteSpace(method.PaymentMethodName)
+                ? code
+                : method.PaymentMethodName;
+            return new
+            {
+                id = code.ToLowerInvariant(),
+                name,
+                code,
+                iconUri,
+                coins = new[]
+                {
+                    new
+                    {
+                        id = paymentMethodId,
+                        name,
+                        code,
+                        iconUri
+                    }
+                }
+            };
+        })
+        .ToArray();
+    var chains = pluginChains.Concat(nativeChains)
+        .OrderBy(chain => chain.name, StringComparer.CurrentCultureIgnoreCase)
+        .ToArray();
+    var hasAvailablePaymentMethod = chains.Length > 0;
+    var serializedChains = Newtonsoft.Json.JsonConvert.SerializeObject(chains,
+        new Newtonsoft.Json.JsonSerializerSettings
+        {
+            StringEscapeHandling = Newtonsoft.Json.StringEscapeHandling.EscapeHtml
+        });
+    @* MCPL-AD-COMPONENT-BEGIN *@
+    var sponsoredCheckoutLinks = hasAvailablePaymentMethod
+        ? await SponsorInfoService.GetSponsoredCheckoutLinksAsync()
+        : Array.Empty<SponsoredCheckoutLink>();
+    var serializedSponsoredCheckoutLinks = Newtonsoft.Json.JsonConvert.SerializeObject(
+        sponsoredCheckoutLinks.Select(link => new
+        {
+            chainKey = link.ChainKey,
+            tokenCode = link.TokenCode,
+            title = link.Title,
+            url = link.Url,
+            style = link.Style
+        }),
+        new Newtonsoft.Json.JsonSerializerSettings
+        {
+            StringEscapeHandling = Newtonsoft.Json.StringEscapeHandling.EscapeHtml
+        });
+    @* MCPL-AD-COMPONENT-END *@
+
+    var ReadCheckoutScript = (string name) =>
+    {
+        var assembly = typeof(MultiChainPaymentsPlugin).Assembly;
+        using var stream = assembly.GetManifestResourceStream(
+          $"BTCPayServer.Plugins.MultiChainPayments.Resources.Checkout.{name}"
+        );
+        using var reader = new StreamReader(stream!);
+        return reader.ReadToEnd();
+    };
+}
+
+@if (hasAvailablePaymentMethod)
+{
+    <style>
+        :root {
+            --asset-picker-hover-fg: var(--btcpay-form-text-label);
+            --asset-picker-border: var(--btcpay-form-border);
+            --asset-picker-border-highlight: var(--btcpay-primary-accent);
+        }
+    </style>
+    <script>
+        window.mcpayChains = @Html.Raw(serializedChains);
+        @* MCPL-AD-COMPONENT-BEGIN *@
+        window.mcpaySponsoredCheckoutLinks = @Html.Raw(serializedSponsoredCheckoutLinks);
+        @* MCPL-AD-COMPONENT-END *@
+    </script>
+    <script>
+        @Html.Raw(ReadCheckoutScript("asset-picker.js"))
+    </script>
+    <script>
+        @Html.Raw(ReadCheckoutScript("core.js"))
+    </script>
+}

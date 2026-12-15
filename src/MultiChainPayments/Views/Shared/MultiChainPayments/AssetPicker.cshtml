@@ -1,0 +1,32 @@
+@using BTCPayServer.Models.InvoicingModels
+@using BTCPayServer.Plugins.MultiChainPayments.Chains
+@using BTCPayServer.Plugins.MultiChainPayments.Payments
+@model CheckoutModel
+@inject ChainRegistry ChainRegistry
+@inject FungibleTokenCatalog TokenCatalog
+
+@{
+    var pluginPaymentMethodIds = ChainRegistry.Chains
+        .SelectMany(chain => new[] { chain.PaymentMethodIdFor(chain.Native.Code) }
+            .Concat(TokenCatalog.GetTokens()
+                .Where(token => token.ChainKey == chain.Key.Value)
+                .Select(token => chain.PaymentMethodIdFor(token.Code))))
+        .ToHashSet(StringComparer.OrdinalIgnoreCase);
+    var hasAvailablePickerMethod = Model.AvailablePaymentMethods
+        .Any(method => method.Displayed &&
+            (pluginPaymentMethodIds.Contains(method.PaymentMethodId.ToString()) ||
+             method.PaymentMethodId.ToString().EndsWith("-CHAIN", StringComparison.OrdinalIgnoreCase)));
+}
+
+@if (hasAvailablePickerMethod)
+{
+    <style>
+        .btcpay-pills > a.payment-method {
+            display: none !important;
+        }
+    </style>
+    <asset-picker
+        data-mcpay-picker
+        data-selected-payment-method-id="@Model.PaymentMethodId">
+    </asset-picker>
+}

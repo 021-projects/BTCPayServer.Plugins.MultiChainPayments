@@ -1,0 +1,37 @@
+@using BTCPayServer
+@using BTCPayServer.Data
+@using BTCPayServer.Plugins.MultiChainPayments.Services
+@using Microsoft.AspNetCore.Identity
+@inject ChainWatchStatus Status
+@inject SignInManager<ApplicationUser> SignInManager
+
+@if (SignInManager.IsSignedIn(User) && User.IsInRole(Roles.ServerAdmin) && Status.Groups.Any())
+{
+    foreach (var group in Status.Groups)
+    {
+        var state = group.LastSuccess is null || (group.LastError is not null && group.LastError > group.LastSuccess)
+            ? "disabled" : group.Throttled > 0 ? "pending" : "enabled";
+        <h6 class="d-flex align-items-center fw-semibold">
+            <span class="me-2 btcpay-status btcpay-status--@state"></span>
+            @group.ChainName - @group.Host
+        </h6>
+        <ul>
+            <li>Last block: @group.LastBlock</li>
+            <li>Open watches: @group.OpenWatches</li>
+            <li>Head lag: @group.HeadLag blocks</li>
+            <li>Cycle duration: @group.CycleDurationMilliseconds.ToString("F0") ms</li>
+            <li>Last success: @(group.LastSuccess?.ToString("u") ?? "never")</li>
+            <li>Watches by tier: @string.Join(", ", group.WatchesByTier.Select(tier => $"{tier.Key}: {tier.Value}"))</li>
+            <li>Chain calls this cycle: @string.Join(", ", group.RpcCallsPerCycleByMethod.Select(call => $"{call.Key}: {call.Value}"))</li>
+            <li>Unattributed residuals: @group.UnattributedResiduals</li>
+            @if (group.Throttled > 0)
+            {
+                <li class="text-warning">Throttled watches this cycle: @group.Throttled</li>
+            }
+            @if (group.LastErrorMessage is not null)
+            {
+                <li>Last error: @group.LastErrorMessage (@group.LastError?.ToString("u"))</li>
+            }
+        </ul>
+    }
+}

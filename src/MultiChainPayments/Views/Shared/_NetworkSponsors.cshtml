@@ -1,0 +1,99 @@
+@* SPDX-FileCopyrightText: 2026 Genesis Studio LLC <studio@gnz.is> *@
+@* SPDX-License-Identifier: MCPL-1.0 *@
+@* MCPL-AD-COMPONENT *@
+
+@using BTCPayServer.Plugins.MultiChainPayments.Services
+@model NetworkSponsorsPartialViewModel?
+
+@if (Model is { Items.Count: > 0 } networkSponsors)
+{
+    var advertisement = networkSponsors.Advertisement;
+    var advertisementTitle = advertisement.ValueKind == System.Text.Json.JsonValueKind.Object &&
+                             advertisement.TryGetProperty("title", out var titleValue)
+        ? titleValue.GetString()
+        : null;
+    var advertisementDescription = advertisement.ValueKind == System.Text.Json.JsonValueKind.Object &&
+                                   advertisement.TryGetProperty("description", out var descriptionValue)
+        ? descriptionValue.GetString()
+        : null;
+    var advertisementButton = advertisement.ValueKind == System.Text.Json.JsonValueKind.Object &&
+                              advertisement.TryGetProperty("buttonText", out var buttonValue)
+        ? buttonValue.GetString()
+        : null;
+    var advertisementUrl = advertisement.ValueKind == System.Text.Json.JsonValueKind.Object &&
+                           advertisement.TryGetProperty("url", out var urlValue)
+        ? urlValue.GetString()
+        : null;
+
+    <section class="w-100 mb-4">
+        <div class="d-flex align-items-center justify-content-between mb-3">
+            <div>
+                <h5 class="mb-1 fw-semibold">@networkSponsors.Title</h5>
+                <p class="text-body-secondary small mb-0">@networkSponsors.Description</p>
+            </div>
+        </div>
+
+        @foreach (var sponsor in networkSponsors.Items)
+        {
+            <a href="@sponsor.Url"
+               target="_blank"
+               rel="noopener noreferrer sponsored"
+               class="d-block text-decoration-none text-body border rounded-3 p-3 mb-3">
+                <div class="d-flex align-items-start gap-3">
+                    <img src="@sponsor.Logo"
+                         class="rounded-1 flex-shrink-0"
+                         alt="@sponsor.Name"
+                         width="40"
+                         height="40">
+                    <div class="flex-grow-1">
+                        <div class="d-flex align-items-center flex-wrap gap-2 mb-1">
+                            <span class="fw-semibold">@sponsor.Name</span>
+                            @if (!string.IsNullOrWhiteSpace(sponsor.Label ?? sponsor.PlacementType))
+                            {
+                                <span class="badge text-bg-secondary fw-normal">
+                                    @(sponsor.Label ?? sponsor.PlacementType)
+                                </span>
+                            }
+                        </div>
+                        @if (!string.IsNullOrWhiteSpace(sponsor.Category))
+                        {
+                            <div class="small text-body-secondary">@sponsor.Category</div>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(sponsor.Description))
+                        {
+                            <p class="small text-body-secondary mt-2 mb-0">@sponsor.Description</p>
+                        }
+                    </div>
+                </div>
+            </a>
+        }
+
+        @if (!string.IsNullOrWhiteSpace(advertisementUrl))
+        {
+            <div class="border border-dashed rounded-3 bg-body-tertiary p-3">
+                <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3">
+                    <div>
+                        @if (!string.IsNullOrWhiteSpace(advertisementTitle))
+                        {
+                            <div class="fw-semibold small">@advertisementTitle</div>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(advertisementDescription))
+                        {
+                            <div class="small text-body-secondary mt-1">@advertisementDescription</div>
+                        }
+                    </div>
+                    <a href="@advertisementUrl"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="btn btn-primary btn-sm flex-shrink-0">
+                        @(string.IsNullOrWhiteSpace(advertisementButton) ? "Become a sponsor" : advertisementButton)
+                    </a>
+                </div>
+            </div>
+        }
+
+        <div class="text-body-secondary mt-3 mb-0" style="font-size: 11px;">
+            @networkSponsors.Disclaimer
+        </div>
+    </section>
+}

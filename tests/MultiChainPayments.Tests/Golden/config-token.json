@@ -1,0 +1,6 @@
+{
+  "wallet": "0x1111111111111111111111111111111111111111",
+  "networkId": 1,
+  "rpcUrl": "https://rpc.example",
+  "requiredConfirmations": 14
+}

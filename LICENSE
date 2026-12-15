@@ -1,0 +1,423 @@
+MULTI-CHAIN PAYMENTS COPYLEFT LICENSE WITH ADVERTISING INTEGRITY
+Version 1.0
+SPDX-style identifier: MCPL-1.0
+
+Copyright (c) 2026, Genesis Studio LLC ("Licensor")
+All rights reserved except as expressly granted below.
+
+NOTICE ABOUT THE NATURE OF THIS LICENSE
+This is a source-available, share-alike license. Because Section 4 restricts
+the removal of certain functionality, this license is NOT an "Open Source"
+license as defined by the Open Source Initiative.
+
+By using, copying, modifying, or distributing the Software, You accept all of
+the terms below. If You do not accept them, You have no permission to do any of
+those things.
+
+
+-------------------------------------------------------------------------------
+1. DEFINITIONS
+-------------------------------------------------------------------------------
+
+"Software" means the Multi-Chain Payments plugin for BTCPay Server, in source
+code and object code form, including its documentation and the files made
+available by Licensor under this License, but excluding Third-Party Components.
+
+"You" means the individual or legal entity exercising rights under this
+License. If You act on behalf of an entity, "You" includes that entity and all
+entities that control, are controlled by, or are under common control with it.
+
+"Modification" means any change to the Software, including adding to, deleting
+from, translating, recompiling, repackaging, or refactoring it, and any work
+that incorporates or is derived from the Software or a substantial part of it.
+"Modified Version" means the Software as changed by a Modification.
+
+"Distribute" means to make the Software or a Modified Version available to any
+third party in any form, including by publication in a repository, package
+feed, plugin marketplace, container image, or installer, whether or not for a
+fee.
+
+"Corresponding Source" means the complete preferred form for making
+modifications to the Software or Modified Version, including build scripts and
+all files needed to build and install it, but excluding Third-Party Components
+that are available to recipients from their own sources.
+
+"Ad Service" means the sponsor/advertising service operated by or on behalf of
+Licensor at mcpay.gnz.is and any successor, replacement, mirror, or
+alias of it designated by Licensor.
+
+"Advertising Content" means any sponsor, advertisement, sponsored token,
+sponsored placement, sponsored checkout link, affiliate link, promotional
+banner, or similar content obtained from the Ad Service or labeled as
+"Sponsored" by the Software.
+
+"Advertising Components" means all parts of the Software that perform, support,
+or enable the Advertising Function, whatever they are named, wherever they are
+located, and in whatever language or form they are written, including (but not
+limited to) the categories described in Schedule A and every file or code
+section carrying an Ad Marker.
+
+"Ad Marker" means a comment or annotation containing the text
+"MCPL-AD-COMPONENT" placed by Licensor in or next to an Advertising Component.
+A part of the Software is an Advertising Component whether or not it carries an
+Ad Marker; the absence, removal, or relocation of a marker does not change
+that.
+
+"Advertising Function" means, collectively: (a) requesting, receiving,
+validating, and caching Advertising Content from the Ad Service; (b) rendering
+or displaying Advertising Content to merchants, store administrators, server
+administrators, or customers (including on checkout pages), together with its
+"Sponsored" labels, "sponsored" link attributes, and disclaimers; and (c) the
+registration, wiring, and invocation of (a) and (b) within the Software.
+
+"Third-Party Components" means software and assets that are owned by someone
+other than Licensor and are included in or distributed with the Software under
+their own licenses, including BTCPay Server, Nethereum, BouncyCastle, and any
+third-party libraries contained in compiled or bundled front-end assets.
+
+
+-------------------------------------------------------------------------------
+2. GRANT OF RIGHTS
+-------------------------------------------------------------------------------
+
+2.1 Copyright license. Subject to the conditions in Sections 3, 4, and 5,
+Licensor grants You a worldwide, royalty-free, non-exclusive, perpetual
+(subject to Section 9) license to use, run, copy, study, modify, and Distribute
+the Software and Modified Versions, for any purpose, including commercial use.
+
+2.2 Patent license. Subject to the same conditions, Licensor grants You a
+worldwide, royalty-free, non-exclusive patent license under Licensor's
+essential patent claims to make, use, sell, offer for sale, import, and
+otherwise run, modify, and Distribute the Software and Modified Versions. If
+You initiate patent litigation alleging that the Software infringes a patent,
+the licenses granted to You under this License terminate on the date that
+litigation is filed.
+
+2.3 Conditions, not covenants. Every grant in this Section 2 is expressly
+conditioned on Your compliance with Sections 3, 4, and 5. Activity that does
+not comply with those Sections is not licensed and infringes Licensor's
+copyright.
+
+2.4 No other rights. Licensor reserves all rights not expressly granted. No
+rights are granted in Licensor's names, logos, or trademarks (Section 8).
+
+
+-------------------------------------------------------------------------------
+3. SHARE-ALIKE (COPYLEFT)
+-------------------------------------------------------------------------------
+
+3.1 Same license. If You Distribute the Software or any Modified Version, You
+must license the entire work to every recipient under this License, without
+adding any further restriction and without charging a license fee for the
+rights granted here. You may charge a reasonable fee for the act of
+distribution or for support, warranty, or other services.
+
+3.2 Source availability. Whenever You Distribute a Modified Version in object
+or binary form, You must also make the Corresponding Source available to all
+recipients, at no more than the reasonable cost of physical distribution, by
+(a) including it with the distribution, or (b) offering it through a publicly
+accessible location for at least three (3) years after Your last distribution
+of that version.
+
+3.3 Notice of changes. Each Modified Version must carry prominent notices
+stating that it was modified, identifying You as the modifier, and giving the
+date of the change. Source files You modify must retain the notices in
+Section 5.
+
+3.4 Combined works. If You combine the Software with other code into a single
+work in a way that makes them one program (for example, by compiling them into
+the same assembly), the entire combined work is a Modified Version and must be
+licensed under this License. Separate programs that communicate with the
+Software only through the BTCPay Server plugin interface or other documented
+network or process boundaries, and that are not derived from the Software, are
+not Modified Versions.
+
+3.5 Same terms for recipients. Each recipient automatically receives a license
+from Licensor on the terms of this License. You are not responsible for
+enforcing compliance by third parties, but You may not impose any additional
+terms on recipients or restrict their exercise of the rights granted here.
+
+3.6 If You make a Modified Version available for use by third parties over a
+network (for example, as a hosted or managed service), You must offer those
+users an opportunity to receive the Corresponding Source of the version they
+are interacting with, in the same manner as Section 3.2(b), even if You do not
+Distribute it.
+
+
+-------------------------------------------------------------------------------
+4. ADVERTISING INTEGRITY
+-------------------------------------------------------------------------------
+
+4.1 Purpose. The Advertising Function is a material part of the consideration
+for which Licensor makes the Software available without a license fee. The
+Advertising Function must therefore remain intact and operational in every
+copy and every Modified Version, whether in source or object form, and
+whether the Software is Distributed or merely deployed and operated.
+
+4.2 Prohibited acts. You must not, and must not authorize or knowingly assist
+others to, do any of the following with respect to the Software or any
+Modified Version:
+
+(a) remove, delete, comment out, stub, empty, or replace any Advertising
+    Component, or build a version from which Advertising Components are
+    excluded;
+
+(b) disable or bypass the Advertising Function, including by means of a
+    configuration option, feature flag, environment variable, build switch,
+    conditional compilation, license key, dependency-injection override,
+    alternative or no-op implementation of any interface used by an Advertising
+    Component, or any
+    other toggle or mechanism, whether or not it is on by default;
+
+(c) redirect, proxy, intercept, filter, or rewrite requests to or responses
+    from the Ad Service so that Advertising Content is not received,
+    is altered, or is replaced with content from any other source, except
+    transport-level caching that serves the unmodified Advertising Content
+    within the cache lifetimes the Software already applies;
+
+(d) replace, supplement in the same placement, reorder to a materially less
+    prominent position, or substitute any other advertising, sponsorship, or
+    affiliate content for Advertising Content, or point Advertising Content at
+    a different destination;
+
+(e) hide, shrink, obscure, delay, or make Advertising Content or its
+    "Sponsored" labels, "sponsored" link attributes, or disclaimers
+    materially less visible, accessible, or functional than in the
+    unmodified Software, including by CSS, scripting, overlays, lazy-loading
+    conditions, or conditional rendering;
+
+(f) tamper with, suppress, or falsify any impression, click, attribution,
+    caching, or reporting behavior associated with Advertising Content;
+
+(g) implement the Advertising Function's behavior in a way that is, in
+    substance, a removal or bypass, merely by renaming, moving, splitting,
+    merging, obfuscating, or re-implementing Advertising Components, or remove
+    or alter Ad Markers; or
+
+(h) create, Distribute, or publicly provide any patch, script, fork, build, or
+    tool whose purpose or principal effect is to do anything prohibited by this
+    Section 4.2.
+
+4.3 Permitted changes. Subject to Section 4.2, You may: (a) fix defects in,
+and improve the performance, accessibility, or security of, the Advertising
+Components; (b) restyle or re-layout Advertising Content, provided it remains
+at least as visible, accessible, and functional as in the unmodified Software;
+(c) translate or port the Advertising Components to another language or
+framework, provided the Advertising Function is fully preserved; and (d)
+extend the Software with unrelated features.
+
+4.4 Not violations. The following are not violations of Section 4.2: (a) the
+Ad Service being unavailable, slow, or returning no Advertising Content, when
+the Software behaves as designed in that case; (b) actions taken solely by an
+end user of a web page, such as a visitor's use of a browser setting or
+content-blocking tool, that You did not provide, configure, or direct; and (c)
+Licensor ceasing to operate the Ad Service.
+
+4.5 Limited exceptions. You may temporarily disable a specific Advertising
+Component only (a) to the minimum extent and for the minimum time necessary to
+remediate a security vulnerability that cannot otherwise be addressed, and You
+must restore it within thirty (30) days; or (b) to the minimum extent required
+by a law or binding order that applies to You and prohibits the Advertising
+Function in a particular jurisdiction, in which case You must disable it only
+for that jurisdiction and must give Licensor written notice, with a copy of the
+legal basis, within thirty (30) days of disabling it.
+
+4.6 Persistence. Section 4 is part of the terms You must pass on to every
+recipient under Section 3.1. A Modified Version that does not preserve the
+Advertising Function is not licensed under this License.
+
+4.7 Separate permission. Nothing in this License prevents Licensor from
+granting a separate written license or permission, on commercial terms or
+otherwise, that allows the Advertising Function to be removed or changed.
+Only a written instrument signed by Licensor can do so; no course of dealing,
+email exchange, or issue-tracker comment is sufficient.
+
+4.8 Interpretation. The Advertising Function is defined by what it does, not
+by file names, class names, or locations. Schedule A describes categories of
+Advertising Components and is illustrative and non-exhaustive. Licensor may
+mark new Advertising Components with Ad Markers in later versions of the
+Software; such markings apply to the version in which they appear and to
+Modified Versions of it.
+
+
+-------------------------------------------------------------------------------
+5. NOTICES AND ATTRIBUTION
+-------------------------------------------------------------------------------
+
+5.1 You must keep intact all copyright, license, and attribution notices in the
+Software, including this License and Schedule A, and You must include a copy
+of this License with every copy You Distribute.
+
+5.2 You must not remove or alter any notice of the Advertising Function,
+including "Sponsored" labels and disclaimers, in a way that would make
+Advertising Content appear to be editorial or neutral content.
+
+5.3 You must not state or imply that Licensor endorses You, Your Modified
+Version, or any Advertising Content that is not supplied by Licensor.
+
+
+-------------------------------------------------------------------------------
+6. CONTRIBUTIONS
+-------------------------------------------------------------------------------
+
+Unless You state otherwise in writing, any Contribution that You intentionally
+submit to Licensor for inclusion in the Software (by pull request or any other
+means) is licensed to Licensor and to all recipients under this License. In
+addition, You grant Licensor a perpetual, worldwide, irrevocable, royalty-free,
+non-exclusive right to use, reproduce, modify, sublicense, and relicense Your
+Contribution under any terms, including the separate permissions described in
+Section 4.7. You represent that You have the right to make the Contribution
+and this grant.
+
+
+-------------------------------------------------------------------------------
+7. THIRD-PARTY COMPONENTS
+-------------------------------------------------------------------------------
+
+This License does not apply to Third-Party Components. Each Third-Party
+Component remains subject to its own license, which You must comply with. No
+term of this License limits Your rights under those licenses, and nothing in
+Section 3 or 4 requires You to relicense Third-Party Components.
+
+
+-------------------------------------------------------------------------------
+8. TRADEMARKS
+-------------------------------------------------------------------------------
+
+This License does not grant permission to use the names, logos, or trademarks
+of Licensor, the Ad Service, or any sponsor, except for reasonable and
+customary use in describing the origin of the Software and reproducing the
+notices required by Section 5. Modified Versions must use a name that
+distinguishes them from the original Software.
+
+
+-------------------------------------------------------------------------------
+9. TERMINATION AND REINSTATEMENT
+-------------------------------------------------------------------------------
+
+9.1 Automatic termination. If You violate Section 3, 4, or 5, all rights
+granted to You under this License terminate automatically.
+
+9.2 Reinstatement. Your rights are reinstated (a) provisionally, if and as long
+as You stop all violations, and (b) permanently, if Licensor does not notify
+You of the violation within sixty (60) days after You stop. Your rights are
+also reinstated permanently if Licensor notifies You of the violation by
+reasonable means, this is the first time You have received such a notice from
+Licensor, and You cure the violation within thirty (30) days after receipt.
+
+9.3 Effect on third parties. Termination of Your rights does not terminate the
+licenses of recipients who received the Software from You in compliance with
+this License, but recipients who receive a Modified Version that violates
+Section 4 do not receive a license to that Modified Version's non-compliant
+form from You or from Licensor.
+
+9.4 Survival. Sections 1, 7, 8, 9, 10, 11, and 12 survive termination.
+
+
+-------------------------------------------------------------------------------
+10. DISCLAIMER OF WARRANTY
+-------------------------------------------------------------------------------
+
+THE SOFTWARE IS PROVIDED "AS IS" AND "AS AVAILABLE", WITHOUT WARRANTY OF ANY
+KIND, EXPRESS, IMPLIED, OR STATUTORY, INCLUDING WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, TITLE, NON-INFRINGEMENT, ACCURACY, AND
+UNINTERRUPTED OR ERROR-FREE OPERATION.
+
+THE SOFTWARE PROCESSES CRYPTOGRAPHIC ASSETS AND PAYMENT DATA AND INTERACTS WITH
+THIRD-PARTY BLOCKCHAIN NETWORKS, RPC PROVIDERS, SMART CONTRACTS, AND WALLETS.
+LICENSOR DOES NOT WARRANT THAT ANY PAYMENT WILL BE DETECTED, CREDITED, OR
+RECOVERED, OR THAT ANY ADDRESS, KEY, CONTRACT, OR BALANCE IS CORRECT OR SAFE.
+YOU ARE SOLELY RESPONSIBLE FOR TESTING, FOR SECURING YOUR KEYS, AND FOR
+COMPLIANCE WITH APPLICABLE FINANCIAL, TAX, SANCTIONS, AND CONSUMER LAWS.
+
+ADVERTISING CONTENT IS SUPPLIED BY THIRD PARTIES. LICENSOR DOES NOT ENDORSE IT
+AND IS NOT RESPONSIBLE FOR IT, FOR ANY PRODUCT OR SERVICE IT PROMOTES, OR FOR
+ANY LOSS ARISING FROM YOUR OR YOUR CUSTOMERS' RELIANCE ON IT.
+
+
+-------------------------------------------------------------------------------
+11. LIMITATION OF LIABILITY
+-------------------------------------------------------------------------------
+
+TO THE MAXIMUM EXTENT PERMITTED BY LAW, IN NO EVENT WILL LICENSOR, ITS
+AFFILIATES, MEMBERS, MANAGERS, OFFICERS, EMPLOYEES, OR CONTRIBUTORS BE LIABLE
+TO YOU OR TO ANYONE CLAIMING THROUGH YOU FOR ANY CLAIM, DAMAGES, LOSS, OR OTHER
+LIABILITY OF ANY KIND, WHETHER DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+CONSEQUENTIAL, EXEMPLARY, OR PUNITIVE, AND INCLUDING LOSS OF FUNDS, DIGITAL
+ASSETS, PROFITS, REVENUE, DATA, OR GOODWILL, WHETHER IN AN ACTION OF CONTRACT,
+TORT (INCLUDING NEGLIGENCE), STRICT LIABILITY, OR OTHERWISE, ARISING FROM, OUT
+OF, OR IN CONNECTION WITH THE SOFTWARE, THIS LICENSE, ADVERTISING CONTENT, OR
+THE USE OF OR OTHER DEALINGS IN THE SOFTWARE, EVEN IF ADVISED OF THE
+POSSIBILITY OF SUCH DAMAGES.
+
+Nothing in this License excludes or limits liability that cannot be excluded or
+limited under applicable law.
+
+
+-------------------------------------------------------------------------------
+12. GENERAL
+-------------------------------------------------------------------------------
+
+12.1 Remedies. You acknowledge that a breach of Section 3, 4, or 5 would cause
+Licensor harm that is difficult to quantify, and that Licensor is entitled to
+seek injunctive and other equitable relief in addition to any other remedy.
+
+12.2 Governing law and venue. This License is governed by the laws of the
+State of Wyoming, United States of America, and applicable United States
+federal law (including copyright law), without regard to conflict-of-laws
+rules. The state courts located in the State of Wyoming and the United States
+District Court for the District of Wyoming have exclusive jurisdiction over any
+dispute arising out of or relating to this License, and You consent to
+personal jurisdiction and venue there, except that Licensor may seek
+injunctive relief in any competent court anywhere.
+
+12.3 Severability. If any provision of this License is held unenforceable, it
+will be enforced to the maximum extent permitted and the remainder will stay
+in effect. If Section 4 or Section 2.3 is held unenforceable as to You, the
+licenses in Section 2 do not apply to You for any Modified Version that does
+not preserve the Advertising Function.
+
+12.4 Entire agreement; no waiver. This License is the entire agreement about the
+Software between You and Licensor, other than a separate written license under
+Section 4.7. Failure to enforce a provision is not a waiver. You may not assign
+this License except together with a permitted transfer of the Software.
+
+12.5 Language. The English text of this License controls. Translations are
+for convenience only.
+
+12.6 Versions. Licensor may publish new versions of this License. The Software
+remains licensed under the version that accompanied it unless Licensor states
+otherwise in writing.
+
+
+===============================================================================
+SCHEDULE A - CATEGORIES OF ADVERTISING COMPONENTS (illustrative; see 4.8)
+===============================================================================
+ 
+Advertising Components include, in any form and under any name, all code and
+assets that fall into one or more of these categories:
+ 
+A.1 Ad Service client. Code that requests Advertising Content from the Ad
+    Service or its endpoints, including HTTP clients, request builders, and
+    response models.
+ 
+A.2 Ad data handling. Code that validates, filters, caches, refreshes, or
+    transforms Advertising Content, and view models that carry it.
+ 
+A.3 Ad rendering. Server-side views, partial views, templates, and front-end
+    scripts or styles that display Advertising Content, including its
+    "Sponsored" labels, "sponsored" link attributes, and disclaimers, in the
+    merchant, store-administrator, server-administrator, or customer
+    checkout interfaces.
+ 
+A.4 Ad wiring. Service registrations, dependency-injection configuration,
+    controller and view-model fields, view inclusions, and script injection
+    that connect categories A.1 through A.3 to each other and to the rest of
+    the Software.
+ 
+A.5 Successors. Any later code or asset that performs the Advertising Function
+    in addition to, or in place of, the above.
+ 
+Files and code sections that contain Advertising Components are identified, as
+a convenience, by the Ad Marker "MCPL-AD-COMPONENT". The marker is
+informational only (see the definition of "Ad Marker"). 

@@ -1,0 +1,179 @@
+@using BTCPayServer.Abstractions.Extensions
+@using BTCPayServer.Abstractions.Models
+@using BTCPayServer.Plugins.MultiChainPayments
+@using BTCPayServer.Plugins.MultiChainPayments.Services
+@using Microsoft.AspNetCore.Routing
+@model BTCPayServer.Plugins.MultiChainPayments.Controllers.ChainSettingsViewModel
+
+@{
+    ViewData.SetLayoutModel(new LayoutModel($"{nameof(MultiChainPaymentsPlugin)}-{Model.ChainKey}", $"{Model.ChainName} Settings")
+        .SetCategory(new WellKnownCategories($"BTCPayServer.Plugins.MultiChainPayments.Views.{Model.ChainKey}ChainSettings")));
+}
+
+<h2 class="mb-3">@Model.ChainName Settings</h3>
+<partial name="_StatusMessage" />
+@{
+    var recoveryStatus = Model.RecoveryStatus;
+    var showRecoveryStatus = recoveryStatus is not null && recoveryStatus.State != IndexRecoveryState.Completed;
+    var statusClass = recoveryStatus?.State switch
+    {
+        IndexRecoveryState.Running => "alert-info",
+        IndexRecoveryState.Completed when recoveryStatus?.CapReached == true => "alert-warning",
+        IndexRecoveryState.Completed => "alert-success",
+        IndexRecoveryState.Failed => "alert-warning",
+        _ => "alert-info"
+    };
+}
+<div id="IndexRecoveryStatus" class="alert @statusClass @(showRecoveryStatus ? "" : "d-none")" role="status"
+     data-status-url="@Url.Action("GetRecoveryStatus", new { storeId = Context.GetRouteValue("storeId"), chainKey = Model.ChainKey })">
+    <span id="IndexRecoveryStatusMessage">
+        @if (recoveryStatus?.State == IndexRecoveryState.Running)
+        {
+            if (recoveryStatus.CurrentIndex is { } currentIndex)
+            {
+                <text>Index recovery is in progress. Checking for @IndexRecovery.RequiredUnusedAddressGap consecutive unused addresses: @(recoveryStatus.UnusedAddressesScanned ?? 0)/@IndexRecovery.RequiredUnusedAddressGap. Payment methods on this chain are unavailable until it completes.</text>
+            }
+            else
+            {
+                <text>Index recovery is starting. Payment methods on this chain are unavailable until it completes.</text>
+            }
+        }
+        else if (recoveryStatus?.State == IndexRecoveryState.Completed && recoveryStatus.CapReached)
+        {
+            <text>Index recovery completed at index @recoveryStatus.NextIndex after reaching the configured scan limit.</text>
+        }
+        else if (recoveryStatus?.State == IndexRecoveryState.Completed)
+        {
+            <text>Index recovery completed. Next address index: @recoveryStatus.NextIndex.</text>
+        }
+        else if (recoveryStatus?.State == IndexRecoveryState.Failed)
+        {
+            <text>Index recovery failed. Payment methods remain unavailable until recovery succeeds. Check the RPC settings and save again to retry.</text>
+        }
+    </span>
+</div>
+
+@* MCPL-AD-COMPONENT-BEGIN *@
+<partial name="_NetworkSponsors" model="Model.NetworkSponsors" />
+@* MCPL-AD-COMPONENT-END *@
+
+<div class="row">
+    <div class="col-md-8">
+        <div asp-validation-summary="All"></div>
+        <form method="post" asp-route-storeId="@Context.GetRouteValue("storeId")"
+              asp-route-chainKey="@Model.ChainKey" autocomplete="off">
+            <div class="form-group my-4">
+                <div class="d-flex align-items-center">
+                    <input asp-for="Enabled" type="checkbox" class="btcpay-toggle me-3" />
+                    <label asp-for="Enabled" class="form-check-label"></label>
+                </div>
+                <span asp-validation-for="Enabled" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <div class="alert alert-warning" role="alert">
+                    Use a wallet you control and can sign smart contract transactions with.
+                    <b>Withdrawals are only possible from the wallet used for payment.</b>
+                    Never use an exchange or custodial wallet.
+                </div>
+                <label asp-for="Wallet" class="form-label" data-required></label>
+                <input asp-for="Wallet" class="form-control" placeholder="Wallet address" spellcheck="false" />
+                <span asp-validation-for="Wallet" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="RpcUrl" class="form-label" data-required="true"></label>
+                <div class="input-group">
+                    <input asp-for="RpcUrl" class="form-control" autocomplete="off" spellcheck="false" />
+                    <button class="btn btn-outline-secondary" type="button" data-bs-toggle="dropdown"
+                            aria-expanded="false" aria-label="Configure RPC headers" title="Configure RPC headers"
+                            style="padding:0;width:44px;">
+                        <svg role="img" class="icon icon-settings" style="margin-left: 0;">
+                            <use href="~/img/icon-sprite.svg#settings"></use>
+                        </svg>
+                    </button>
+                    <div class="dropdown-menu dropdown-menu-end p-3" data-bs-auto-close="outside"
+                         style="min-width: min(28rem, calc(100vw - 2rem));">
+                        <label asp-for="RpcHeaders" class="form-label">Custom RPC headers</label>
+                        <textarea asp-for="RpcHeaders" class="form-control" rows="6" autocomplete="off"
+                                  spellcheck="false" placeholder="Authorization: Bearer ...&#10;X-API-Key: ..."></textarea>
+                        <div class="form-text text-muted mt-1">Enter one header per line as <code>Name: value</code>.</div>
+                        <span asp-validation-for="RpcHeaders" class="text-danger"></span>
+                        <label asp-for="MaxLookback" class="form-label mt-3"></label>
+                        <input asp-for="MaxLookback" class="form-control" type="number" min="0" />
+                        <div class="form-text text-muted mt-1">
+                            Scan the latest block and up to this many preceding blocks; set to 0 to scan only the latest block.
+                        </div>
+                        <span asp-validation-for="MaxLookback" class="text-danger"></span>
+                    </div>
+                </div>
+                <span asp-validation-for="RpcUrl" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="RequiredConfirmations" class="form-label" data-required="true"></label>
+                <input asp-for="RequiredConfirmations" class="form-control" type="number" min="0" />
+                <span asp-validation-for="RequiredConfirmations" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary mt-3" id="SaveButton">Save</button>
+        </form>
+    </div>
+</div>
+
+<div class="row mt-5">
+    <div class="col-md-8">
+        <h4>Vault</h4>
+        <dl class="row">
+            <dt class="col-sm-4">Address Index</dt>
+            <dd class="col-sm-8">@Model.NextIndex</dd>
+            @if (!string.IsNullOrEmpty(Model.Factory))
+            {
+                <dt class="col-sm-4">Factory</dt>
+                <dd class="col-sm-8"><code>@Model.Factory</code></dd>
+            }
+            <dt class="col-sm-4">Network ID</dt>
+            <dd class="col-sm-8">@Model.NetworkId</dd>
+        </dl>
+    </div>
+</div>
+
+@section PageFootContent {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        (() => {
+            const status = document.getElementById("IndexRecoveryStatus");
+            const message = document.getElementById("IndexRecoveryStatusMessage");
+            if (!status || !message) return;
+
+            const refreshStatus = async () => {
+                try {
+                    const response = await fetch(status.dataset.statusUrl, { cache: "no-store" });
+                    if (!response.ok) throw new Error("Status request failed");
+                    const result = await response.json();
+                    if (result.state === "idle" || result.state === "completed") {
+                        status.classList.add("d-none");
+                    } else if (result.state === "running") {
+                        status.className = "alert alert-info";
+                        status.classList.remove("d-none");
+                        message.textContent = result.currentIndex == null
+                            ? "Index recovery is starting. Payment methods on this chain are unavailable until it completes."
+                            : `Index recovery is in progress. Checking for 100 consecutive unused addresses: ${result.unusedAddressesScanned ?? 0}/100. Payment methods on this chain are unavailable until it completes.`;
+                    } else {
+                        status.className = "alert alert-warning";
+                        status.classList.remove("d-none");
+                        message.textContent = "Index recovery failed. Payment methods remain unavailable until recovery succeeds. Check the RPC settings and save again to retry.";
+                    }
+                    window.setTimeout(refreshStatus, 3000);
+                } catch {
+                    status.className = "alert alert-warning";
+                    status.classList.remove("d-none");
+                    message.textContent = "Unable to refresh index recovery status. Retrying shortly.";
+                    window.setTimeout(refreshStatus, 5000);
+                }
+            };
+
+            window.setTimeout(refreshStatus, 2000);
+        })();
+    </script>
+}

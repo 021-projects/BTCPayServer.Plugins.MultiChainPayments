@@ -1,0 +1,62 @@
+@* SPDX-FileCopyrightText: 2026 Genesis Studio LLC <studio@gnz.is> *@
+@* SPDX-License-Identifier: MCPL-1.0 *@
+@* MCPL-AD-COMPONENT *@
+
+@using BTCPayServer.Plugins.MultiChainPayments.Services
+@model SponsoredTokensPartialViewModel
+
+@if (Model.Items.Count > 0)
+{
+    <div class="card border mb-4">
+        <div class="card-body p-3">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+                <div>
+                    <div class="d-flex align-items-center gap-2">
+                        <h5 class="mb-0">@Model.Title</h5>
+                        <span class="badge bg-secondary fw-normal">Sponsored</span>
+                    </div>
+                    <div class="text-muted small mt-1">@Model.Description</div>
+                </div>
+            </div>
+
+            <div class="row g-3">
+                @foreach (var token in Model.Items)
+                {
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <a href="@token.Url"
+                           target="_blank"
+                           rel="noopener noreferrer sponsored"
+                           class="d-flex gap-3 p-3 border rounded text-body text-decoration-none h-100">
+                            <img src="@token.Logo"
+                                 width="40" height="40" alt="@token.Symbol"
+                                 class="flex-shrink-0 mt-1">
+                            <div class="flex-grow-1 min-width-0">
+                                <div class="fw-semibold">@token.Name</div>
+                                <div class="small text-muted">
+                                    @token.Symbol
+                                    @if (!string.IsNullOrWhiteSpace(token.Chain))
+                                    {
+                                        <text> · @token.Chain</text>
+                                    }
+                                </div>
+                                @if (!string.IsNullOrWhiteSpace(token.Description))
+                                {
+                                    <div class="small text-muted mt-1">@token.Description</div>
+                                }
+                                <div class="small text-primary mt-1">
+                                    @(string.IsNullOrWhiteSpace(token.AffiliateActionText)
+                                        ? "Learn more"
+                                        : token.AffiliateActionText) &rarr;
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                }
+            </div>
+
+            <div class="border-top mt-3 pt-2">
+                <small class="text-muted">@Model.Disclaimer</small>
+            </div>
+        </div>
+    </div>
+}

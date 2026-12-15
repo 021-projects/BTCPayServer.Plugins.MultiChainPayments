@@ -1,0 +1,27 @@
+@using BTCPayServer.Abstractions.Extensions
+@using BTCPayServer
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer StringLocalizer
+@model BTCPayServer.Plugins.MultiChainPayments.Controllers.FungibleTokenCatalogViewModel
+@{
+    ViewData.SetLayoutModel(new("FungibleTokens", "Create fungible token"));
+    ViewData.SetBreadcrumbs([
+        new(StringLocalizer["Fungible tokens"], Action: nameof(BTCPayServer.Plugins.MultiChainPayments.Controllers.UIFungibleTokenServerController.ListTokens))
+    ]);
+}
+
+<div class="sticky-header">
+    <vc:title-header />
+</div>
+
+<div asp-validation-summary="All"></div>
+<form method="post" asp-action="Create" autocomplete="off">
+    <partial name="_FormFields" model="Model" />
+    <button type="submit" class="btn btn-primary mt-3">Create token</button>
+    <a asp-action="ListTokens" class="btn btn-link mt-3">Cancel</a>
+</form>
+
+@section PageFootContent {
+    <partial name="_ValidationScriptsPartial" />
+    <partial name="_SvgPreviewScript" />
+}

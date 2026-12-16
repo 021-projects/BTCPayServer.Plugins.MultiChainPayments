@@ -11,12 +11,6 @@ if (!Array.isArray(chains) || chains.length === 0) {
 const sponsoredLinks = (Array.isArray(window.mcpaySponsoredCheckoutLinks)
     ? window.mcpaySponsoredCheckoutLinks
     : [])
-    .filter(link =>
-        link &&
-        typeof link.title === 'string' &&
-        link.title.trim() &&
-        typeof link.url === 'string' &&
-        typeof link.style === 'string')
     .flatMap(link => {
         try {
             const url = new URL(link.url);

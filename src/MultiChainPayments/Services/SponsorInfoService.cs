@@ -306,7 +306,6 @@ public sealed class SponsorInfoService(
     private static bool IsValidSponsoredCheckoutLink(SponsoredCheckoutLink? link) =>
         link is not null &&
         !string.IsNullOrWhiteSpace(link.Title) &&
-        !string.IsNullOrWhiteSpace(link.Style) &&
         Uri.TryCreate(link.Url, UriKind.Absolute, out var uri) &&
         (uri.Scheme == Uri.UriSchemeHttp || uri.Scheme == Uri.UriSchemeHttps);
 

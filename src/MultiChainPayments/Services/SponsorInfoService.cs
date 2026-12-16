@@ -103,7 +103,12 @@ public sealed class SponsorInfoService(
             if (!metadata.Visible)
             {
                 cache.LatestCacheTime = metadata.LastUpdate;
-                Volatile.Write(ref cache.Value, null);
+                Volatile.Write(ref cache.Value, new NetworkSponsorsPartialViewModel(
+                    metadata.Title,
+                    metadata.Description,
+                    Array.Empty<NetworkSponsor>(),
+                    metadata.Advertisement,
+                    metadata.Disclaimer));
             }
             else if (HasNewerUpdate(metadata.LastUpdate, cache.LatestCacheTime))
             {
@@ -133,7 +138,7 @@ public sealed class SponsorInfoService(
         }
 
         var cachedResponse = Volatile.Read(ref cache.Value);
-        if (currentMetadata is { Visible: true } && cachedResponse is not null)
+        if (currentMetadata is not null && cachedResponse is not null)
         {
             return cachedResponse with
             {

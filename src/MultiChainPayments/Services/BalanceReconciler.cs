@@ -213,7 +213,7 @@ public sealed class BalanceReconciler(
                     highestPosition,
                     refreshedSkew);
                 throw new ChainRpcException(
-                    $"h refreshed head {head.Number}.",
+                    $"RPC balance observations do not match refreshed head {head.Number}.",
                     transient: true);
             }
         }

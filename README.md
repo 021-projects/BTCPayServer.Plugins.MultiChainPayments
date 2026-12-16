@@ -2,9 +2,17 @@
 
 Accept native EVM/TVM coins, stablecoins or any standard ERC-20/TRC-20 tokens. Non-custodial. No address management. No manual consolidation. No KYC. No fees.
 
-![Checkout](/screenshots/Checkout.png?raw=true "Checkout UI")
+![Checkout](/docs/screenshots/Checkout.png?raw=true "Checkout UI")
+
+## Acknowledgements
+
+ - [Installation](/docs/installation.md)
+ - [Supported networks](#supported-networks)
+ - [Key features](#key-features)
+ - [Non-custodial architecture](#non-custodial-by-design)
 
 ## Accept stablecoins and other tokens easily
+
 Accept USDT, USDC, USDS, USDG, RLUSD, EURC, USDe, PAXG, XAUT and virtually any standard ERC-20 or TRC-20 token directly through BTCPay Server.
 
 No need to maintain address pools, manually distribute gas fees, or consolidate payments one by one.
@@ -24,27 +32,19 @@ Each invoice gets a unique payment address. All received funds can be collected 
 
 **Accept any standard token**
 
-Not limited to USDT. Accept USDC and other standard ERC-20 / TRC-20 tokens supported by the respective network.
+Accept USDT, USDC and virtually any standard ERC-20 / TRC-20 token supported by the respective network.
 
 **Unique address for every invoice**
 
-Every payment gets its own address, making payment identification straightforward and eliminating address reuse between invoices.
+Every invoice receives a unique payment address, making payment identification straightforward and eliminating address reuse. Customers can pay directly from exchanges or regular wallets, without smart contract interactions.
 
 **One-click mass withdrawals**
 
 Collect funds from thousands of payment addresses into your main wallet in a single transaction. No need to fund individual addresses with ETH, TRX or other native tokens.
 
-**No address pool management**
+**Watch-only architecture**
 
-Payment addresses are deterministically generated. No manually maintained address pools, no address exhaustion, and no complicated wallet infrastructure.
-
-**Watch-only oriented**
-
-The system operates using public wallet addresses. Private keys are not required to generate payment addresses or monitor incoming payments.
-
-**Exchange-friendly payments**
-
-Customers can pay directly from exchanges or regular wallets. No smart contract interaction or special wallet permissions are required from the customer.
+Generate payment addresses and monitor incoming transactions using public wallet data. Private keys are not required on your BTCPay Server.
 
 ### **AML filtering & fund segregation**
 

@@ -4,6 +4,8 @@ Accept native EVM/TVM coins, stablecoins or any standard ERC-20/TRC-20 tokens. N
 
 ![Checkout](/docs/screenshots/Checkout.png?raw=true "Checkout UI")
 
+https://github.com/user-attachments/assets/efcb4e20-7624-483a-b30c-7d9e4cab7602
+
 ## Acknowledgements
 
  - [Installation](/docs/installation.md)
